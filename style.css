@@ -1,0 +1,951 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f6f7fb;
+    }
+
+    
+    header {
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #menu-toggle {
+      font-size: 24px;
+      font-weight: normal;
+      cursor: pointer;
+      user-select: none; 
+      color: #333;
+      padding: 5px; 
+    }
+    
+    .logo .logo-text {
+      font-size: 22px;
+      color: #ff5a00;
+      font-weight: bold;
+    }
+
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #f1f1f1;
+      padding: 8px 15px;
+      border-radius: 6px;
+      width: 40%;
+    }
+
+    .search-bar input {
+      border: none;
+      background: none;
+      width: 100%;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      background: #f5f5f5;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn.orange {
+      background: #ff5a00;
+      color: white;
+      padding-left: 30px;
+      border-radius: 10px;
+      padding-bottom: 15px;
+      padding-top: 15px;
+    }
+
+    .btn.green {
+      background: #00b35a;
+      color: white;
+    }
+
+    
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 25px;
+      justify-items: center;
+      padding: 40px;
+    }
+
+    .category {
+      background: white;
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid transparent; 
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+    }
+    
+    .category.active {
+      border-color: #ff5a00;
+      box-shadow: 0 4px 12px rgba(255, 90, 0, 0.25);
+      transform: translateY(-5px);
+    }
+    .category.active span {
+      color: #ff5a00;
+    }
+
+    .category img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .category span {
+      font-size: 13px;
+      color: #333;
+    }
+    .search-bar button {
+      background-color: #E64301;
+      padding: 10px 10px;
+      margin: 0;
+      border: 0px;
+      border-bottom-right-radius: 6px;
+      border-top-right-radius: 6px;
+      color: white;
+    }
+    .search-bar {
+      padding: 0;
+    }
+.mehsul-siyahisi-konteyner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mehsul-karti {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 280px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+
+.mehsul-karti:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); 
+}
+
+
+.sekil-sahesi {
+    position: relative;
+}
+
+.mehsul-karti img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+
+.kart-melumati {
+    padding: 12px;
+}
+
+
+.qiymet {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 8px;
+}
+
+
+.basliq {
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+
+.unvan-tarix {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+
+.sevimli-ikonu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+
+.magaza-nisani {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: #5a3de4;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+
+.premium-nisani {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* === SƏBƏT DÜYMƏSİ (YENİLƏNMİŞ) === */
+.səbət {
+  position: fixed;
+  bottom: 30px; /* Sağ alt künc */
+  right: 10px;
+  width: 60px;
+  height: 60px;
+  background-color: #ff5a00;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(255, 90, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1; /* Paneldən daha yuxarıda */
+  transition: transform 0.2s ease;
+}
+
+.səbət:hover {
+  transform: scale(1.1);
+}
+
+.səbət i {
+  color: white;
+  font-size: 24px;
+  margin: 0; /* Kənar boşluqları sıfırla */
+}
+
+/* Sayğac (Badge) */
+#cart-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #d0021b;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+/* ================================== */
+
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s;
+}
+
+.popup-content {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transform: scale(0.9);
+  animation: popIn 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;} to {opacity:1;}
+}
+
+@keyframes popIn {
+  from {transform: scale(0.9);} to {transform: scale(1);}
+}
+
+.close-popup {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 26px;
+  cursor: pointer;
+  color: #333;
+}
+
+.quantity-selector {
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.quantity-selector button {
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+}
+
+.quantity-selector input {
+  width: 50px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* === SƏBƏT PANELİ (DÜZƏLDİLDİ) === */
+.cart-panel {
+  display: none; /* Başlanğıcda gizli olsun */
+  position: fixed;
+  right: 30px;
+  bottom: 100px;
+  top: auto;
+  width: 320px;
+  max-height: 450px;
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  z-index: 2001;
+  animation: slideUp 0.3s;
+  flex-direction: column; /* Flex quruluşu saxlayırıq, amma display-i JS idarə edəcək */
+}
+
+/* Slide UP animasiyası */
+@keyframes slideUp {
+  from {opacity: 0; transform: translateY(20px);} 
+  to {opacity: 1; transform: translateY(0);}
+}
+
+#cart-items {
+  flex-grow: 1;
+  overflow-y: auto; /* Məhsul çoxdursa scroll olsun */
+  margin-bottom: 10px;
+  max-height: 300px;
+}
+
+.cart-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.cart-quantity input {
+  width: 40px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.cart-quantity button {
+  padding: 3px 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+}
+
+.cart-quantity span {
+  margin-left: auto;
+  font-weight: bold;
+}
+
+.cart-quantity > button:last-child {
+  background: #ff5a00;
+  color: white;
+  border: none;
+}
+.sevimli-ikonu {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #333; /* başda qəlbin rəngi */
+  background-color: white;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.sevimli-ikonu.heart-filled {
+  color: white; /* simvol rəngi ağ qalsın */
+  background-color:#E64301; /* qəlbin içi qırmızı */
+  transform: scale(1.3); /* pop effekti */
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal input {
+  width: 90%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal button {
+  padding: 10px 20px;
+  background-color: #ff5a00;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tablink {
+  padding: 5px 10px;
+  cursor: pointer;
+  border: none;
+  background-color: #eee;
+  border-radius: 6px;
+}
+
+.tablink.active {
+  background-color: #ff5a00;
+  color: white;
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#newElanModal .tab-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#newElanModal input {
+  width: 100%; 
+  box-sizing: border-box; 
+}
+
+
+/* === Sidebar Stili === */
+.sidebar-menu {
+  height: 100vh;
+  width: 300px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #ffffff;
+  box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+  z-index: 2000; 
+  transform: translateX(-100%); 
+  transition: transform 0.3s ease-in-out; 
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-menu.open {
+  transform: translateX(0); 
+}
+
+.sidebar-header {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-header h3 {
+  color: #ff5a00;
+}
+
+.sidebar-header .close-btn {
+  font-size: 28px;
+  cursor: pointer;
+  color: #555;
+}
+
+.sidebar-categories {
+  flex-grow: 1;
+  overflow-y: auto; 
+  padding: 10px 0;
+}
+
+.sidebar-category {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.sidebar-category:hover {
+  background-color: #f6f7fb;
+  color: #ff5a00;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1999; 
+  display: none; 
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.overlay.open {
+  display: block; 
+  opacity: 1;
+}
+/* === Sidebar Stili BİTDİ === */
+
+
+/* === Kataloq Dropdown === */
+.kataloq-dropdown {
+  opacity: 0;
+  transform: translateY(-10px); 
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s;
+  position: absolute;
+  top: 65px; 
+  left: 200px; 
+  width: 500px; 
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 1998; 
+  padding: 20px;
+  border: 1px solid #eee;
+}
+
+.kataloq-dropdown.show {
+  opacity: 1;
+  transform: translateY(0); 
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.kataloq-content {
+  display: flex;
+  justify-content: space-between; 
+}
+
+.kataloq-column {
+  width: 48%; 
+  display: flex;
+  flex-direction: column;
+  gap: 5px; 
+}
+
+.kataloq-column a {
+  text-decoration: none;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.kataloq-column a:hover {
+  background-color: #f6f7fb;
+  color: #ff5a00;
+}
+/* === Kataloq Stili BİTDİ === */
+
+
+/* === Sub-Kateqoriya Dropdown === */
+.subcategory-dropdown {
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  max-height: 0;
+  opacity: 0;
+  padding: 0 40px;
+  margin-bottom: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out, opacity 0.3s ease-in-out, padding 0.4s ease-out, margin-bottom 0.4s ease-out;
+}
+
+.subcategory-dropdown.open {
+  max-height: 400px; 
+  opacity: 1;
+  padding: 30px 40px;
+  margin-bottom: 20px; 
+}
+
+.subcategory-header {
+  margin-bottom: 25px;
+}
+
+.subcategory-header a {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #222;
+  text-decoration: none;
+}
+.subcategory-header a:hover {
+  color: #ff5a00;
+}
+.subcategory-header span {
+  font-size: 1rem;
+  color: #888;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+.subcategory-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px 20px; 
+}
+
+.subcategory-link a {
+  display: block;
+  text-decoration: none;
+  color: #0056b3; 
+  font-size: 0.95rem;
+  padding: 4px 0;
+}
+
+.subcategory-link a:hover {
+  color: #ff5a00;
+}
+
+.subcategory-link span {
+  color: #888;
+  font-size: 0.9rem;
+  margin-left: 6px;
+}
+/* === Sub-Kateqoriya Stili BİTDİ === */
+/* === YENİLƏNMİŞ AXTARIŞ PANELI === */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff; /* Arxa fon ağ olsun */
+  border: 2px solid #ff5a00; /* Narıncı çərçivə (aktiv olanda görünməsi üçün) və ya sadə boz border */
+  border-radius: 8px;
+  width: 45%; /* Genişlik orijinala uyğun artırıldı */
+  padding: 0; /* Daxili boşluğu sildik ki, düymələr tam yerləşsin */
+  overflow: hidden; /* Kənara çıxmaların qarşısını alır */
+  height: 48px; /* Sabit hündürlük */
+  border: 1px solid #e1e1e1; /* Standart boz çərçivə */
+}
+
+/* Input sahəsi */
+.search-bar input {
+  border: none;
+  background: none;
+  flex-grow: 1; /* Qalan boş yeri tutur */
+  outline: none;
+  font-size: 15px;
+  padding: 0 15px;
+  color: #333;
+  height: 100%;
+}
+
+/* Şəhər Seçimi (Dropdown) */
+.city-selector {
+  border-left: 1px solid #e1e1e1; /* Sol tərəfdəki ayırıcı xətt */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: #fff;
+}
+
+.city-selector select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: #666;
+  padding: 0 15px;
+  cursor: pointer;
+  height: 100%;
+  appearance: none; /* Standart ox işarəsini gizlətmək üçün (bəzi brauzerlərdə) */
+  padding-right: 30px; /* Ox işarəsi üçün yer */
+  width: 150px;
+}
+
+/* Şəhər seçiminin yanındakı ox işarəsi (CSS ilə) */
+.city-selector::after {
+  content: '⌄'; /* Ox simvolu */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-60%);
+  font-size: 20px;
+  color: #999;
+  pointer-events: none; /* Klikləməyə mane olmasın */
+}
+
+/* Tap Düyməsi */
+.search-bar button {
+  background-color: #ff5a00;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  height: 100%; /* Tam hündürlük */
+  padding: 0 30px; /* Enli düymə */
+  border-radius: 0; /* Kənarları düz */
+  transition: background-color 0.2s;
+}
+
+.search-bar button:hover {
+  background-color: #e04e00;
+}
+
+
+
+
+
+
+
+
+
+
+footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  padding: 40px 0 30px 0;
+  margin-top: 50px;
+  width: 100%;
+}
+
+.footer-konteyner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+.footer-sheherler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.sheher-sutunu a {
+  display: block;
+  text-decoration: none;
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.sheher-sutunu a:hover {
+  color: #ff5a00;
+}
+
+.footer-ayirici {
+  border: 0;
+  border-top: 1px solid #f2f2f2;
+  margin: 20px 0;
+}
+
+
+.footer-orta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.footer-loqo .loqo-metni {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff5a00;
+}
+
+.footer-elaqe-melumati {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #555;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.email-linki {
+  text-decoration: none;
+  color: #555;
+}
+.email-linki:hover {
+  color: #ff5a00;
+}
+
+.sosial-ikonlar {
+  display: flex;
+  gap: 15px;
+}
+
+.sosial-ikonlar a {
+  color: #888;
+  font-size: 22px;
+  transition: color 0.2s;
+}
+.sosial-ikonlar a:hover {
+  color: #ff5a00;
+}
+
+
+.footer-alt {
+  margin-top: 20px;
+}
+
+.footer-linkler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.footer-linkler a {
+  text-decoration: none;
+  color: #888;
+  font-size: 14px;
+}
+.footer-linkler a:hover {
+  color: #ff5a00;
+}
+
+.muellif-huququ-metni, .mesuliyyet-metni {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
